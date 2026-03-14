@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""MRU Tabs - タブを最終アクティブ時刻順にソートする iTerm2 スクリプト
+"""MRU Tabs - Sort iTerm2 tabs by last active time.
 
-仕様:
-- タブを選択するたびに、そのタブの最終アクティブ時刻を記録します。
-- 右端が最近使ったタブ、左端が最も古いタブになるようにソートします。
-- ソートは 5 秒のデバウンス後に実行されます（連続切替時の並び替えを抑制します）。
-- スクリプト起動前から存在するタブは、一度選択するまでソート対象外です。
-  未選択のタブはタイムスタンプ 0 として扱われ、左端に留まります。
-- AutoLaunch に配置しているため、iTerm2 起動時に自動で常駐します。
+- Records the last active time each time a tab is selected.
+- Sorts tabs so the most recently used tab is on the right.
+- Sorting is debounced (5 seconds) to avoid interfering with rapid tab switching.
+- Tabs that have not been selected since the script started are treated as
+  timestamp 0 and stay on the left.
+- Place in AutoLaunch to run automatically on iTerm2 startup.
 """
 
 import asyncio

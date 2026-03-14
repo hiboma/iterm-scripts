@@ -1,21 +1,25 @@
 # iterm-scripts
 
-iTerm2 の Python API スクリプト置き場です。
+A collection of iTerm2 Python API scripts.
 
-## スクリプト
+## Scripts
 
-| ファイル | 概要 |
+| File | Description |
 |---|---|
-| `mru_tabs.py` | タブを最終アクティブ時刻順にソートします（右端が最新）。5秒のデバウンス付きです。 |
+| `mru_tabs.py` | Sorts tabs by last active time (most recent on the right). Uses a 5-second debounce. |
 
-## セットアップ
+## Setup
 
-1. iTerm2 の **Preferences > General > Magic > Enable Python API** を有効にします
-2. `AutoLaunch` ディレクトリに symlink を作成します
+1. Enable **Preferences > General > Magic > Enable Python API** in iTerm2.
+2. Run `make install` to create symlinks in the AutoLaunch directory.
+3. Restart iTerm2 or launch from **Scripts > AutoLaunch**.
 
 ```bash
-ln -s /path/to/iterm-scripts/mru_tabs.py \
-  "$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch/mru_tabs.py"
+make install
 ```
 
-3. iTerm2 を再起動するか、**Scripts > AutoLaunch > mru_tabs.py** で起動します
+To remove the symlinks:
+
+```bash
+make uninstall
+```
